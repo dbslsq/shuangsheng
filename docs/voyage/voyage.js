@@ -428,8 +428,9 @@ animate(()=>{
    else disk(x,706,6,white)
   }else ring(x,706,6,'#717080',2)
  }
- controls(()=>begin(won&&level===5?0:level),'../index.html')
+ controls(()=>begin(won&&level===5?0:level),'../inverse/index.html')
 })
+
 
 
 
