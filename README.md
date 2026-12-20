@@ -1,0 +1,19 @@
+# 双生
+
+月光落进池塘，两尾鱼隔着倒影相望。
+
+一款没有文字教程的单人解谜游戏。十二幕，支持撤销、重玩和自动保存解锁进度。
+
+[下载 Windows 版](https://github.com/dbslsq/shuangsheng/releases/latest) · 在发行页的 Assets 中下载 Twins.exe，双击即可离线游玩。
+
+![第一幕](screenshots/twins0.png)
+
+## 从源码构建
+
+在 Windows 10 或 11 的项目根目录打开 PowerShell，使用系统自带的 .NET Framework 4.x 编译器构建。
+
+```powershell
+.\build.ps1
+```
+
+生成的文件为「双生.exe」。运行 ` .\build.ps1 -Test ` 可检查全部关卡是否可解，并测试撤销和进度恢复。
