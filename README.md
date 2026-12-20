@@ -3,7 +3,7 @@
 两款无文字的浏览器解谜游戏。点击标题即可游玩，支持鼠标和触屏。左上角的双箭头可以切换游戏。
 
 - [双生](https://dbslsq.github.io/shuangsheng/) · 月光落进池塘，两尾鱼隔着倒影相望。共十二幕，自动记录已解锁的进度。
-- [风种](https://dbslsq.github.io/shuangsheng/wind/) · 云海上方，风车在转，钟楼还没有醒。
+- [风种](https://dbslsq.github.io/shuangsheng/wind/) · 云海上方，风车在转，钟楼还没有醒。共十幕，自动保存当前局面，可从底部圆点回看已解锁的章节。
 
 网页源码位于 docs 目录，无需打包。也可以下载源码后用浏览器打开 docs/index.html。
 
@@ -22,3 +22,4 @@
 ```
 
 生成的文件为「双生.exe」。运行 ` .\build.ps1 -Test ` 可检查全部关卡是否可解，并测试撤销和进度恢复。
+

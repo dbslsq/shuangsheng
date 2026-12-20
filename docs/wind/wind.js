@@ -16,6 +16,7 @@ function puff(){
  tone(-7);tone(0,.09)
 }
 function shower(){
+ if(chapter)return water()
  if(finale)return
  rain=t;spin=cloud
  for(let i=0;i<6;i++)tone(17-i*2,i*.07,.42)
@@ -42,10 +43,9 @@ function touch(i){
 function chime(){
  if(finale)return
  bell=t;tone(7,0,2);tone(19,.02,2)
- if(flies[0]===2&&flies[2]===2){
-  finale=t;seed=null
-  ;[0,4,7,12,16,19,24,28].forEach((n,i)=>tone(n,.3+i*.23,2.8))
- }else for(let i of [0,2])if(flies[i]===1&&awake(i))flies[i]=2
+ if(chapter)return harvest()
+ if(flies[0]===2&&flies[2]===2)win()
+ else for(let i of [0,2])if(flies[i]===1&&awake(i))flies[i]=2
 }
 function symbol(x,y,i,s=1){
  at(x,y,0,()=>{
@@ -128,7 +128,7 @@ function tower(){
  for(let i of [0,2]){
   let y=369+i*26,c=i?moon:sun
   disk(1060,y,21,ink);ring(1060,y,20,c,2)
-  if(flies[i]===2){glow(1060,y,56,c+'dd');disk(1060,y,17,c)}
+  if(chapter?[...cells].every((c,j)=>!flower(j)||!(need(j)&(i?2:1))||full(j)):flies[i]===2){glow(1060,y,56,c+'dd');disk(1060,y,17,c)}
   symbol(1060,y,i,.83)
  }
  for(let x of [1020,1100])line(x,319,x,216,ink,9)
@@ -143,7 +143,7 @@ function tower(){
   line(-31,60,31,60,ivory,4)
  })
  if(age(bell)<1)fade(1-age(bell),()=>ring(1060,273,35+700*age(bell),ivory,3))
- if(flies[0]===2&&flies[2]===2)glow(1060,274,70+10*sin(t*4),'#ffdf7688')
+ if(chapter?[...cells].some((c,i)=>flower(i)&&full(i)&&!bank[i])||[...cells].every((c,i)=>!flower(i)||full(i)):flies[0]===2&&flies[2]===2)glow(1060,274,70+10*sin(t*4),'#ffdf7688')
 }
 function moth(x,y,c,s){
  at(x,y,.16*sin(6*t),()=>{
@@ -204,7 +204,7 @@ function garden(i){
  }
 }
 function weather(){
- let x=X[from]+(X[cloud]-X[from])*smooth(age(blow)),y=188+sin(t*2)*5
+ let x=X[from]+(X[cloud]-X[from])*smooth(age(blow)),y=(chapter?171:188)+sin(t*2)*5
  let hot=target(x,y,77,shower)
  at(x,y,0,()=>{
   disk(0,15,94,'#819aba',24)
@@ -214,7 +214,7 @@ function weather(){
   disk(0,9,86,hot?ivory:'#fff8e9',23)
   for(let i=-1;i<=1;i++)disk(i*26,49+4*sin(t*3+i),3,'#b1faff',6)
  })
- if(age(rain)<1)for(let i=0;i<45;i++){
+ if(!chapter&&age(rain)<1)for(let i=0;i<45;i++){
   let f=age(rain)*1.75-(i%10)*.072
   if(f>0&&f<1){
    let u=X[spin]+sin(i*36)*73,v=225+f*260
@@ -246,11 +246,23 @@ function finish(){
   disk(0,0,47,ink);symbol(-19,0,0,1.15);symbol(18,0,2,1.15)
  },f)
 }
+resume()
+canvas.addEventListener('pointerdown',()=>{if(!finale)saveWind()})
 animate(()=>{
  shade+=(Number(night)-shade)*.06
- sky();mill();tower();[0,1,2].forEach(garden);weather()
+ sky()
+ if(chapter){
+  g.fillStyle=['','#2b968928','#4354a52c','#a35c8c33','#3a236144','#4077882f','#1e644934','#a8423433','#11385542','#42206355'][chapter]
+  g.fillRect(0,0,1200,760)
+ }
+ mill();tower()
+ if(chapter)river()
+ else [0,1,2].forEach(garden)
+ weather()
  if(ripple)fade(1-age(ripple.t),()=>ring(ripple.x,ripple.y,8+60*age(ripple.t),ivory,2))
  if(finale){finish();targets=[]}
- controls(reset,'../index.html')
+ if(finale&&t-finale>2.8&&chapter<scenes.length-1)start(chapter+1)
+ chapters()
+ controls(()=>start(finale&&chapter===scenes.length-1?0:chapter),'../index.html')
 })
 
