@@ -263,6 +263,7 @@ animate(()=>{
  if(finale){finish();targets=[]}
  if(finale&&t-finale>2.8&&chapter<scenes.length-1)start(chapter+1)
  chapters()
- controls(()=>start(finale&&chapter===scenes.length-1?0:chapter),'../index.html')
+ controls(()=>start(finale&&chapter===scenes.length-1?0:chapter),'../voyage/index.html')
 })
+
 
