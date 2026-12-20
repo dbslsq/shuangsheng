@@ -237,6 +237,7 @@ function bar(){
  const first=Math.max(0,index-10),len=Math.min(14,log.length-first)
  for(let i=0;i<len;i++){
   let x=600+(i-(len-1)*.5)*42
+  if(won<0&&target(x,648,21,()=>seek(first+i+1)))ring(x,648,19,ivory,2)
   at(x,648,0,()=>glyph(active[0],log[first+i],0,0,first+i<index?goldColor:'#687688'),.62)
   if(first+i===index-1)disk(x,665,2.5,jade)
  }
@@ -299,5 +300,6 @@ animate(()=>{
  }
  bar()
 })
+
 
 
