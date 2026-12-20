@@ -1,8 +1,13 @@
-# 双生
+# 双生 · 风种
 
-月光落进池塘，两尾鱼隔着倒影相望。
+两款无文字的浏览器解谜游戏。点击标题即可游玩，支持鼠标和触屏。左上角的双箭头可以切换游戏。
 
-一款没有文字教程的单人解谜游戏。十二幕，支持撤销、重玩和自动保存解锁进度。
+- [双生](https://dbslsq.github.io/shuangsheng/) · 月光落进池塘，两尾鱼隔着倒影相望。共十二幕，自动记录已解锁的进度。
+- [风种](https://dbslsq.github.io/shuangsheng/wind/) · 云海上方，风车在转，钟楼还没有醒。
+
+网页源码位于 docs 目录，无需打包。也可以下载源码后用浏览器打开 docs/index.html。
+
+## 双生 Windows 版
 
 [下载 Windows 版](https://github.com/dbslsq/shuangsheng/releases/latest) · 在发行页的 Assets 中下载 Twins.exe，双击即可离线游玩。
 
